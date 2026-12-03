@@ -152,3 +152,15 @@ Aplicación móvil desarrollada en **Flutter** (`Dio`, `Provider` y `GoRouter`) 
 
 - Estado de error comprensible (`TaskFailure`) y botón **Reintentar**: `![Error comprensible](evidencias/error_task_failure.png)`
 - Estado de guardado (`isSaving`) y validaciones de formulario/diálogos: `![Estado guardado y validación](evidencias/estado_guardando_validacion.png)`
+
+# TaskFlow - Pruebas Unitarias y de Widgets
+
+Suite de pruebas automatizadas para **TaskFlow** ejecutada con `flutter test`.
+
+## Pruebas Implementadas
+
+- **Modelo (`test/task_model_test.dart`):** Verifica que `Task.fromJson` convierta correctamente `completed` y asigne valores por defecto a los campos ausentes del JSON (`Sin prioridad (API)`).
+- **Fake de repositorio (`test/fake_task_repository.dart`):** Implementa `TaskRepository` en memoria para probar el ViewModel y los widgets sin depender de red ni de JSONPlaceholder.
+- **ViewModel (`test/tasks_view_model_test.dart`):** Comprueba que `loadTasks()` deje `isEmpty` en `true` y `errorMessage` en `null` cuando no hay tareas, y que asigne un mensaje claro en `errorMessage` cuando el repositorio lanza una excepción.
+- **Widgets (`test/task_widgets_test.dart`):** Valida que `TaskFormScreen` muestre el mensaje de validación al intentar guardar borrador sin título, y que `TaskListScreen` muestre los estados vacío y de error según el estado del `TasksViewModel`.
+
