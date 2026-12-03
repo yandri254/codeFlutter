@@ -96,3 +96,22 @@ flutter run
    - Captura: `![Formulario válido](evidencias/08_form_valido.png)`
 3. **Mensaje de retorno:** Al confirmar el formulario válido, se regresó a `TaskListScreen` y se capturó el `SnackBar` de retorno.
    - Captura: `![Mensaje de retorno](evidencias/09_form_retorno.png)`
+
+   ## Operaciones CRUD Remotas (`POST`, `PATCH` y `DELETE`)
+
+- **Comportamiento de JSONPlaceholder:** La API de práctica (`https://jsonplaceholder.typicode.com/todos`) **simula las escrituras** (`POST`, `PATCH` y `DELETE`). Responde con códigos HTTP válidos y el objeto resultante, pero no persiste los cambios de forma permanente en el servidor externo; por ello, `RemoteTaskRepository` y `TasksViewModel` mantienen los cambios en memoria hasta la próxima recarga.
+- **Crear (`POST /todos`):** Desde `TaskFormScreen` (`/new`) se valida el formulario, se envía el título al servicio (`title`, `completed: false`, `userId`), se conserva la descripción y prioridad localmente y se muestra el `SnackBar` `Tarea creada` solo después de confirmar el `await` (o `No se pudo crear la tarea` si ocurre un error).
+- **Editar (`PATCH /todos/:id`):** Desde `TaskDetailScreen`, el botón **Editar título** abre un `AlertDialog`, valida que el nuevo título tenga al menos 3 caracteres, llama a `updateTask(task.copyWith(title: newTitle))` y muestra `Tarea actualizada` al completarse.
+- **Eliminar (`DELETE /todos/:id`):** Antes de borrar, se muestra un `AlertDialog` de confirmación (`¿Eliminar <título>?`). Solo si el usuario confirma (`true`), se ejecuta `deleteTask(task.id)` y se regresa a la lista con `context.pop()`.
+
+### Evidencias (antes y después de cada operación)
+
+1. **Crear tarea (`POST`):**
+   - Antes: `![Crear - Antes](evidencias/crear_antes.png)`
+   - Después: `![Crear - Después](evidencias/crear_despues.png)`
+2. **Editar tarea (`PATCH`):**
+   - Antes: `![Editar - Antes](evidencias/editar_antes.png)`
+   - Después: `![Editar - Después](evidencias/editar_despues.png)`
+3. **Eliminar tarea (`DELETE`):**
+   - Antes: `![Eliminar - Antes](evidencias/eliminar_antes.png)`
+   - Después: `![Eliminar - Después](evidencias/eliminar_despues.png)`
