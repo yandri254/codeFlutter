@@ -115,3 +115,40 @@ flutter run
 3. **Eliminar tarea (`DELETE`):**
    - Antes: `![Eliminar - Antes](evidencias/eliminar_antes.png)`
    - Después: `![Eliminar - Después](evidencias/eliminar_despues.png)`
+
+   # TaskFlow
+
+Aplicación móvil desarrollada en **Flutter** (`Dio`, `Provider` y `GoRouter`) para la gestión de tareas consumiendo la API de práctica **JSONPlaceholder** (`https://jsonplaceholder.typicode.com/todos` con `userId = 9`).
+
+## Arquitectura y Flujo de Datos
+
+- **Capa de red (`TaskApiService`):** Realiza peticiones HTTP con `Dio` (`GET /todos`, `POST /todos`, `PATCH /todos/:id`, `DELETE /todos/:id`).
+- **Excepciones comprensibles (`TaskFailure`):** Traduce errores técnicos de red o formato (`DioException` por timeout, código HTTP o falta de conexión, y `FormatException`) en mensajes claros para el usuario sin exponer detalles internos en la interfaz.
+- **Repositorio (`RemoteTaskRepository`):** Captura excepciones de red/formato y lanza `TaskFailure` en las consultas (`getTasks`), manteniendo la lista sincronizada en memoria durante la sesión.
+- **Estado y asincronía (`TasksViewModel`):** Extiende `ChangeNotifier` y administra los estados de carga (`isLoading`), guardado (`isSaving`), vacío (`isEmpty`), error (`errorMessage`) y lista de tareas (`tasks`).
+
+## Operaciones CRUD Remotas (`POST`, `PATCH` y `DELETE`)
+
+- **Simulación en JSONPlaceholder:** La API de prueba **simula las operaciones de escritura** (`POST`, `PATCH` y `DELETE`). Devuelve respuestas HTTP válidas y los datos simulados, pero no persiste cambios permanentes en el servidor remoto; por ello, las modificaciones se conservan en memoria en el repositorio y el `ViewModel` hasta recargar.
+- **Crear (`POST /todos`):** Desde `TaskFormScreen` (`/new`) se valida el formulario, se deshabilita el botón de guardar mientras `isSaving` es `true`, se envía la creación y se muestra un `SnackBar` con `Tarea creada` al completar (o el mensaje de error si falla).
+- **Editar (`PATCH /todos/:id`):** Desde `TaskDetailScreen`, **Editar título** abre un `AlertDialog`, valida que el nuevo título tenga al menos 3 caracteres, bloquea acciones duplicadas con `isSaving`, ejecuta `updateTask` y muestra `Tarea actualizada`.
+- **Eliminar (`DELETE /todos/:id`):** Desde `TaskDetailScreen`, al pulsar eliminar se abre un `AlertDialog` de confirmación (`¿Eliminar <título>?`). Solo tras confirmar se ejecuta `deleteTask` y se vuelve a la lista con `context.pop()`.
+
+## Evidencias Prácticas
+
+### CRUD (Antes y Después)
+
+1. **Crear tarea (`POST`):**
+   - Antes: `![Crear - Antes](evidencias/crear_antes.png)`
+   - Después: `![Crear - Después](evidencias/crear_despues.png)`
+2. **Editar tarea (`PATCH`):**
+   - Antes: `![Editar - Antes](evidencias/editar_antes.png)`
+   - Después: `![Editar - Después](evidencias/editar_despues.png)`
+3. **Eliminar tarea (`DELETE`):**
+   - Antes: `![Eliminar - Antes](evidencias/eliminar_antes.png)`
+   - Después: `![Eliminar - Después](evidencias/eliminar_despues.png)`
+
+## Manejo de Errores y Estados Asíncronos
+
+- Estado de error comprensible (`TaskFailure`) y botón **Reintentar**: `![Error comprensible](evidencias/error_task_failure.png)`
+- Estado de guardado (`isSaving`) y validaciones de formulario/diálogos: `![Estado guardado y validación](evidencias/estado_guardando_validacion.png)`
