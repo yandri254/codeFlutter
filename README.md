@@ -175,3 +175,18 @@ Persistencia de preferencias del usuario con `shared_preferences` (`SharedPrefer
 - **Pantalla (`lib/core/settings_screen.dart`):** Muestra un indicador de carga mientras lee el nombre, valida que no esté vacío al guardar, comprueba `mounted` tras operaciones asíncronas y muestra un `SnackBar` con `'Nombre guardado'`.
 - **Ruta y acceso:** Registra la ruta `/settings` en `appRouter` instanciando `SettingsScreen(preferences: UserPreferences(SharedPreferencesAsync()))` y agrega un botón de configuración en `AppBar.actions` de `TaskListScreen`[cite: 6, 7, 8, 9].
 
+# TaskFlow - Búsqueda, Filtrado y Accesibilidad
+
+Implementación de filtrado local en memoria, controles de búsqueda con estado estable y revisión de accesibilidad en **TaskFlow**.
+
+## Implementación
+
+- **Estado de búsqueda en `TasksViewModel` (`lib/features/tasks/presentation/tasks_view_model.dart`):** Agrega `query`, `onlyPending`, `visibleTasks`, `setQuery`, `setOnlyPending` y `clearFilters` para filtrar las tareas ya cargadas en memoria sin realizar nuevas consultas a la API.
+- **Controles con foco estable (`lib/features/tasks/presentation/task_search_controls.dart`):** Widget `TaskSearchControls` (`StatefulWidget`) que mantiene su propio `TextEditingController` para conservar el foco durante las reconstrucciones, junto con el interruptor **Solo pendientes** (`SwitchListTile`) y el botón **Limpiar filtros**.
+- **Resultados y cero coincidencias (`lib/features/tasks/presentation/task_list_screen.dart`):** Integra `TaskSearchControls` sobre la lista de `visibleTasks` y muestra `'No hay resultados para estos filtros.'` cuando existen tareas cargadas pero ninguna coincide con los filtros activos.
+- **Accesibilidad:** Añade `tooltip` descriptivo en todos los `IconButton` de solo icono (`Configuración`, `Actualizar tareas`, `Eliminar tarea`, `Quitar fecha`), mantiene texto e iconos con significado sin depender únicamente del color y soporta texto grande en Android sin ocultar controles ni mensajes.
+
+## Evidencias
+
+- Búsqueda por título, filtro **Solo pendientes** y estado sin coincidencias: `![Búsqueda y filtros](evidencias/busqueda_filtros.png)`
+- Revisión de accesibilidad (`tooltip` y tamaño de texto grande en Android): `![Accesibilidad](evidencias/accesibilidad_texto_grande.png)`
