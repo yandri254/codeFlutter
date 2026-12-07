@@ -17,6 +17,11 @@ class TaskListScreen extends StatelessWidget {
         title: const Text('Mis tareas'),
         actions: [
           IconButton(
+            tooltip: 'Configuración',
+            onPressed: () => context.push('/settings'),
+            icon: const Icon(Icons.settings),
+          ),
+          IconButton(
             tooltip: 'Actualizar tareas',
             onPressed: viewModel.isLoading
                 ? null

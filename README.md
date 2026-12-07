@@ -164,3 +164,14 @@ Suite de pruebas automatizadas para **TaskFlow** ejecutada con `flutter test`.
 - **ViewModel (`test/tasks_view_model_test.dart`):** Comprueba que `loadTasks()` deje `isEmpty` en `true` y `errorMessage` en `null` cuando no hay tareas, y que asigne un mensaje claro en `errorMessage` cuando el repositorio lanza una excepción.
 - **Widgets (`test/task_widgets_test.dart`):** Valida que `TaskFormScreen` muestre el mensaje de validación al intentar guardar borrador sin título, y que `TaskListScreen` muestre los estados vacío y de error según el estado del `TasksViewModel`.
 
+
+# TaskFlow - Preferencias Locales y Configuración
+
+Persistencia de preferencias del usuario con `shared_preferences` (`SharedPreferencesAsync`), servicio `UserPreferences`, pantalla `SettingsScreen` y navegación en **TaskFlow**.
+
+## Implementación
+
+- **Servicio (`lib/core/user_preferences.dart`):** Encapsula `SharedPreferencesAsync` con la clave `user_name`, leyendo con `readName()` (valor por defecto `'Estudiante'`) y guardando con `saveName(name)` aplicando `.trim()`.
+- **Pantalla (`lib/core/settings_screen.dart`):** Muestra un indicador de carga mientras lee el nombre, valida que no esté vacío al guardar, comprueba `mounted` tras operaciones asíncronas y muestra un `SnackBar` con `'Nombre guardado'`.
+- **Ruta y acceso:** Registra la ruta `/settings` en `appRouter` instanciando `SettingsScreen(preferences: UserPreferences(SharedPreferencesAsync()))` y agrega un botón de configuración en `AppBar.actions` de `TaskListScreen`[cite: 6, 7, 8, 9].
+
