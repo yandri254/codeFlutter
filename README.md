@@ -190,3 +190,37 @@ Implementación de filtrado local en memoria, controles de búsqueda con estado 
 
 - Búsqueda por título, filtro **Solo pendientes** y estado sin coincidencias: `![Búsqueda y filtros](evidencias/busqueda_filtros.png)`
 - Revisión de accesibilidad (`tooltip` y tamaño de texto grande en Android): `![Accesibilidad](evidencias/accesibilidad_texto_grande.png)`
+
+## Lista de verificación
+
+- [ ] La app inicia y consulta la API
+- [ ] Lista y detalle muestran la tarea correcta
+- [ ] Crear, editar y eliminar muestran éxito o error
+- [ ] Reintentar recupera una carga fallida
+- [ ] Filtros y preferencias funcionan
+- [ ] flutter analyze y flutter test terminan bien
+
+
+## TaskFlow
+Problema y usuario objetivo.
+
+## Requisitos
+Flutter SDK, Android SDK y un emulador o teléfono.
+
+## Instalación
+flutter pub get
+flutter run
+
+## Arquitectura
+View → ViewModel → Repository → TaskApiService → API.
+
+## API y limitaciones
+URL, endpoints, campos JSON y qué cambios son simulados.
+
+## Pruebas
+flutter analyze
+flutter test
+
+## Capturas
+Lista, detalle, formulario y manejo de errores.
+

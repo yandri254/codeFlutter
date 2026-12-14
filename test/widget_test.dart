@@ -12,7 +12,9 @@ import 'package:taskflow/features/tasks/data/local_task_repository.dart';
 import 'package:taskflow/features/tasks/presentation/tasks_view_model.dart';
 
 void main() {
-  testWidgets('TaskFlow muestra la lista de tareas', (WidgetTester tester) async {
+  testWidgets('TaskFlow muestra la lista de tareas', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(
       ChangeNotifierProvider(
         create: (_) => TasksViewModel(LocalTaskRepository()),
